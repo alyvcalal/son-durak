@@ -19,7 +19,7 @@ Kurulum yok, tarayıcıda çalışır (güncel Chrome / Edge / Firefox / Safari)
 - **SALDIR:** basılı tut = saldır (en yakın hedefe otomatik nişan); sürükle = nişan yönünü kendin seç
 - **E** etkileşim (yapılabilecek şey butonun altında yazar) · **KOŞ** · **ÇÖMEL** · **DOLDUR** · **SİLAH** değiştir · **FENER**
 - Üst şerit: **❚❚** duraklat / **✕** kapat · **ÇANTA** · **HARİTA** · **İNŞA** · **GÖREV**
-- Sağ tarafta iki parmakla yakınlaş, tek parmakla yana kaydır = kamerayı döndür
+- Sağ tarafta iki parmakla yakınlaş, tek parmakla yana kaydır = kamerayı döndür, çift dokun = kamerayı sıfırla · **KAMERA** düğmesi: normal / uzak / yakın
 - Araçta: sol joystick sür, **EL FRENİ**, **KORNA**, **E** in
 
 Her şey kodla üretilir: harita, karakterler, araçlar, sesler ve müzik. Hiçbir harici görsel ya da ses dosyası yoktur.

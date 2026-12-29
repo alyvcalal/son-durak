@@ -319,6 +319,10 @@
   #touch{display:none}
   body.mobile #touch{display:block;position:fixed;inset:0;z-index:57;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:inherit}
   body.mobile,body.mobile canvas{touch-action:none;overscroll-behavior:none}
+  body.mobile *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  html:has(body.mobile){touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body.mobile #touch,body.mobile #touch *,body.mobile #minimap,body.mobile #mapcv,body.mobile canvas{touch-action:none}
+  body.mobile .panel,body.mobile #inv *,body.mobile #map-side,body.mobile #dlg{touch-action:pan-y}
   #touch .tz{position:absolute;pointer-events:auto;touch-action:none}
   #tz-move{left:0;bottom:0;width:46vw;height:72vh}
   #tz-cam{left:46vw;right:0;top:22vh;bottom:0}
@@ -3358,6 +3362,7 @@ class TouchSource {
         <button class="tb" data-a="map">HARİTA</button>
         <button class="tb" data-a="build" id="tb-build">İNŞA</button>
         <button class="tb" data-a="track">GÖREV ›</button>
+        <button class="tb" data-fn="cam" id="tb-cam">KAMERA</button>
         <button class="tb" data-a="drive" id="tb-drive">SÜRÜŞ</button>
       </div>
       <div class="tbtn fire" id="tb-fire"><i></i><span>SALDIR</span></div>
@@ -3371,6 +3376,7 @@ class TouchSource {
       <div class="tbtn" id="tb-place" data-fn="place"><span>KOY</span></div>
       <div class="tbtn sm" id="tb-rot" data-a="rotate"><span>ÇEVİR</span></div>`;
     document.body.appendChild(root);
+    this.guardZoom(root);
     const $q = id => root.querySelector(id), stick = $q('#st-move'), knob = stick.firstElementChild, R = 58;
     this.btnInt = $q('#tb-int'); this.btnWpn = $q('#tb-wpn'); this.btnRun = $q('#tb-run'); this.btnPause = $q('#tb-pause'); this.btnBuild = $q('#tb-build');
     const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
@@ -3412,14 +3418,23 @@ class TouchSource {
     fb.addEventListener('pointerup', endFire); fb.addEventListener('pointercancel', endFire);
     // --- kamera alanı: iki parmakla yakınlaş, tek parmakla yatay kaydır = kamerayı döndür
     const cz = $q('#tz-cam');
-    cz.addEventListener('pointerdown', e => { e.preventDefault(); cz.setPointerCapture(e.pointerId); this.cam.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, done: false }); this.pinch = null; });
+    cz.addEventListener('pointerdown', e => {
+      e.preventDefault(); try { cz.setPointerCapture(e.pointerId); } catch (er) { }
+      const now = performance.now(); for (const [id, c] of this.cam) if (now - c.t > 4000) this.cam.delete(id); // takılı kalmış eski dokunuşları at
+      if (this.cam.size === 0 && now - (this.camTap || 0) < 300 && this.onFn) this.onFn('camReset'); // çift dokunuş = kamerayı varsayılana döndür
+      this.camTap = now;
+      this.cam.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, done: false, t: now }); this.pinch = null;
+    });
     cz.addEventListener('pointermove', e => {
-      const c = this.cam.get(e.pointerId); if (!c) return; c.x = e.clientX; c.y = e.clientY;
-      if (this.cam.size >= 2) { const [a, b] = [...this.cam.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (this.pinch != null) mgr.zoom += (this.pinch - d) * 4; this.pinch = d; return; }
+      const c = this.cam.get(e.pointerId); if (!c) return; c.x = e.clientX; c.y = e.clientY; c.t = performance.now();
+      if (this.cam.size >= 2) { const [a, b] = [...this.cam.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (this.pinch != null) mgr.zoom += clamp((this.pinch - d) * 4, -60, 60); this.pinch = d; return; }
       if (!c.done && Math.abs(c.x - c.sx) > 70) { mgr.press(c.x > c.sx ? 'rotR' : 'rotL'); c.done = true; }
     });
     const endCam = e => { this.cam.delete(e.pointerId); if (this.cam.size < 2) this.pinch = null; };
-    cz.addEventListener('pointerup', endCam); cz.addEventListener('pointercancel', endCam);
+    cz.addEventListener('pointerup', endCam); cz.addEventListener('pointercancel', endCam); cz.addEventListener('lostpointercapture', endCam);
+    addEventListener('pointerup', endCam); addEventListener('pointercancel', endCam); // parmak başka yerde kalksa da temizle
+    addEventListener('pointerup', e => { if (this.move && this.move.id === e.pointerId) endMove(e); if (this.fire && this.fire.id === e.pointerId) endFire(e); });
+    addEventListener('pointercancel', e => { if (this.move && this.move.id === e.pointerId) endMove(e); if (this.fire && this.fire.id === e.pointerId) endFire(e); });
     // --- butonlar
     root.querySelectorAll('[data-a],[data-fn],[data-toggle]').forEach(b => {
       b.addEventListener('pointerdown', e => {
@@ -3433,13 +3448,27 @@ class TouchSource {
       b.addEventListener('contextmenu', e => e.preventDefault());
     });
   }
+  guardZoom(root) { // tarayıcının çift dokunma / iki parmak yakınlaştırmasını tamamen kapat; olursa geri sıfırla
+    const stop = e => { if (e.cancelable) e.preventDefault(); }, opt = { passive: false };
+    for (const t of ['touchstart', 'touchmove', 'touchend']) { root.addEventListener(t, stop, opt); this.el.addEventListener(t, stop, opt); }
+    for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(t, stop, opt); // iOS Safari pinch
+    document.addEventListener('dblclick', stop, opt);
+    document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, opt);
+    let lastEnd = 0; // paneller dışında hızlı ikinci dokunuş = yakınlaştırma; engelle
+    document.addEventListener('touchend', e => { const n = performance.now(), t = e.target; const inPanel = t && t.closest && t.closest('.panel,#mapview,#pause,#death,#ending,#boot,#dlg,#menu,#inv,#build,#stash,#paper,#skip-cine'); if (!inPanel && n - lastEnd < 350 && e.cancelable) e.preventDefault(); lastEnd = n; }, opt);
+    const meta = document.querySelector('meta[name=viewport]'), base = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    const reset = () => { if (!meta) return; meta.setAttribute('content', base.replace('maximum-scale=1', 'maximum-scale=1.01')); requestAnimationFrame(() => { meta.setAttribute('content', base); window.scrollTo(0, 0); }); };
+    this.resetZoom = reset;
+    if (window.visualViewport) { const vv = window.visualViewport; const chk = () => { if (vv.scale > 1.01 || vv.offsetLeft > 1 || vv.offsetTop > 1) reset(); }; vv.addEventListener('resize', chk); vv.addEventListener('scroll', chk); setInterval(chk, 1000); }
+    addEventListener('orientationchange', () => setTimeout(reset, 300));
+  }
   collect(set) {
     for (const a of this.held) set.add(a); for (const a of this.toggled) set.add(a);
     if (this.autoSprint) set.add('sprint');
     if (!this.fire && this.mgr) { const l = Math.hypot(this.axis.x, this.axis.y); if (l > 0.2) { this.mgr.aimDir.x = this.axis.x / l; this.mgr.aimDir.y = this.axis.y / l; } }
   }
   setState(cls) { if (this.root.className !== cls) this.root.className = cls; }
-  releaseAll() { this.held.clear(); this.axis.x = this.axis.y = 0; this.move = this.fire = null; this.cam.clear(); this.root.querySelectorAll('.on').forEach(e => e.classList.remove('on')); this.root.querySelector('#st-move').classList.remove('on'); }
+  releaseAll() { this.held.clear(); this.axis.x = this.axis.y = 0; this.move = this.fire = null; this.cam.clear(); this.pinch = null; this.autoSprint = false; if (this.mgr) this.mgr.autoAim = false; this.root.querySelectorAll('.on').forEach(e => e.classList.remove('on')); this.root.querySelector('#st-move').classList.remove('on'); }
 }
 
 /* ============================ 9. SES (tamamen sentez) ============================ */
@@ -6504,6 +6533,8 @@ class Game {
   touchFn(f) { // dokunmatik özel butonlar
     const p = this.state.players.get(this.localId);
     if (f === 'pause') { this.audio.init(); this.audio.resume(); this.escape(); this.touch.releaseAll(); return; }
+    if (f === 'camReset') { this.rig.tDist = CONFIG.cam.start; this.input.zoom = 0; return; }
+    if (f === 'cam') { const L = [CONFIG.cam.start, 22, 10], i = L.findIndex(v => Math.abs(v - this.rig.tDist) < 0.6); this.rig.tDist = L[(i + 1) % L.length]; this.input.zoom = 0; this.hud.toast(['KAMERA · NORMAL', 'KAMERA · UZAK', 'KAMERA · YAKIN'][(i + 1) % L.length], 900); return; }
     if (f === 'place') { if (this.build.placing && !this.uiOpen()) { this.build.place(); this.blockFire = true; } return; }
     if (f === 'weapon') { // sahip olunan silahlar arasında sırayla geç
       const order = ['axe', 'pistol', 'rifle', 'shotgun'], keys = ['w1', 'w2', 'w3', 'd4'], own = order.filter(w => w === 'axe' || (p.weapons[w] && p.weapons[w].own));
