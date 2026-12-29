@@ -2,13 +2,16 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>SON DURAK — Kışın Ortasında Hareketli Ev</title>
-<meta name="description" content="SON DURAK — Karla kaplı, terk edilmiş bir Türk kasabasında sivil hayatta kalma oyunu. Eski bir şehirlerarası otobüsü hareketli eve çevir, 24 hayatta kalanla tanış, Akliman Sığınağı'na ulaş. Tarayıcıda, kurulum gerektirmeden oynanır.">
+<meta name="description" content="SON DURAK — Karla kaplı, terk edilmiş bir Türk kasabasında sivil hayatta kalma oyunu. Eski bir şehirlerarası otobüsü hareketli eve çevir, 24 hayatta kalanla tanış, Akliman Sığınağı'na ulaş. Bilgisayarda ve telefonda, tarayıcıda oynanır.">
 <meta name="theme-color" content="#05070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SON DURAK — Kışın Ortasında Hareketli Ev">
-<meta property="og:description" content="Kar, sessizlik ve bir otobüs. Tarayıcıda oynanan Türkçe hayatta kalma oyunu.">
+<meta property="og:description" content="Kar, sessizlik ve bir otobüs. Bilgisayarda ve telefonda oynanan Türkçe hayatta kalma oyunu.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%2305070b%22/%3E%3Crect x=%2210%22 y=%2222%22 width=%2244%22 height=%2222%22 rx=%224%22 fill=%22%23c8d4e4%22/%3E%3Crect x=%2214%22 y=%2226%22 width=%2236%22 height=%227%22 fill=%22%2305070b%22/%3E%3Ccircle cx=%2220%22 cy=%2246%22 r=%225%22 fill=%22%23e04b3c%22/%3E%3Ccircle cx=%2244%22 cy=%2246%22 r=%225%22 fill=%22%23e04b3c%22/%3E%3C/svg%3E">
 <style>
@@ -300,6 +303,91 @@
   #sub{font-size:clamp(15px,1.5vw,21px);letter-spacing:.3px}
   #cine-title{font-weight:300}
   #dmg{background:radial-gradient(ellipse at center,rgba(120,0,0,0) 58%,rgba(120,8,4,.38) 88%,rgba(70,0,0,.7) 100%)}
+
+  /* ======== PLATFORM SEÇİMİ ======== */
+  #boot .plat-q{font-size:11px;letter-spacing:5px;color:#6f7f93;margin-top:6px}
+  #boot .plat{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  #boot .pbtn{display:flex;flex-direction:column;align-items:center;gap:6px;width:220px;padding:16px 10px;letter-spacing:3px;position:relative}
+  #boot .pbtn b{font-size:30px;font-weight:normal;letter-spacing:0}
+  #boot .pbtn span{font-size:13px}
+  #boot .pbtn i{font-style:normal;font-size:9.5px;letter-spacing:1.5px;color:#6f7f93}
+  #boot .pbtn.sel{border-color:#c9b27a;box-shadow:0 0 0 1px rgba(201,178,122,.35),0 0 22px rgba(201,178,122,.12)}
+  #boot .pbtn.sel::after{content:'ÖNERİLEN';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#c9b27a;color:#05070b;font-size:8.5px;letter-spacing:2px;padding:2px 8px;border-radius:3px}
+  #boot .pbtn.cur::after{content:'SEÇİLİ'}
+  #rotate-msg{display:none}
+  /* ======== DOKUNMATİK ARAYÜZ ======== */
+  #touch{display:none}
+  body.mobile #touch{display:block;position:fixed;inset:0;z-index:57;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:inherit}
+  body.mobile,body.mobile canvas{touch-action:none;overscroll-behavior:none}
+  #touch .tz{position:absolute;pointer-events:auto;touch-action:none}
+  #tz-move{left:0;bottom:0;width:46vw;height:72vh}
+  #tz-cam{left:46vw;right:0;top:22vh;bottom:0}
+  #touch .stick{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(255,255,255,.02));opacity:0;transition:opacity .15s;pointer-events:none}
+  #touch .stick.on{opacity:1}
+  #touch .stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(230,236,244,.32);border:1px solid rgba(255,255,255,.4);transform:translate(-50%,-50%)}
+  #touch .tbar{position:absolute;left:50%;top:calc(4px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;pointer-events:none;margin-top:82px}
+  #touch .tb{pointer-events:auto;touch-action:none;background:rgba(8,11,15,.55);color:#dfe5ec;border:1px solid rgba(255,255,255,.12);border-radius:6px;font:inherit;font-size:10px;letter-spacing:1.2px;padding:7px 9px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  #touch .tb.on{background:rgba(201,178,122,.35)}
+  #touch .tbtn{position:absolute;pointer-events:auto;touch-action:none;width:64px;height:64px;border-radius:50%;background:rgba(8,11,15,.42);border:1.5px solid rgba(255,255,255,.2);color:#e8edf3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;letter-spacing:1px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);right:0;bottom:0}
+  #touch .tbtn.sm{width:52px;height:52px;font-size:8.5px}
+  #touch .tbtn.on{background:rgba(201,178,122,.38);border-color:rgba(255,235,190,.6)}
+  #touch .tbtn.lit{border-color:#c9b27a;color:#f3dfa8}
+  #touch .tbtn em{font-style:normal;font-size:7.5px;letter-spacing:.3px;color:#c9b27a;max-width:86px;text-align:center;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #touch .fire{width:96px;height:96px;right:calc(28px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:2px;border-color:rgba(224,120,96,.45)}
+  #touch .fire i{position:absolute;left:50%;top:50%;width:38px;height:38px;border-radius:50%;background:rgba(224,120,96,.22);transform:translate(-50%,-50%);pointer-events:none}
+  #touch .fire span{position:relative}
+  #touch #tb-int{right:calc(140px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+  #touch #tb-int.ready{border-color:#e8c46a;background:rgba(232,196,106,.22);animation:tpulse 1.4s ease-in-out infinite}
+  @keyframes tpulse{50%{box-shadow:0 0 0 7px rgba(232,196,106,.18)}}
+  #touch #tb-int em{position:absolute;bottom:-14px;max-width:120px!important;font-size:8.5px!important;text-shadow:0 1px 2px #000}
+  #touch #tb-wpn{right:calc(128px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom))}
+  #touch #tb-reload{right:calc(62px + env(safe-area-inset-right));bottom:calc(140px + env(safe-area-inset-bottom))}
+  #touch #tb-crouch{right:calc(8px + env(safe-area-inset-right));bottom:calc(140px + env(safe-area-inset-bottom))}
+  #touch #tb-run{right:calc(196px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom))}
+  #touch #tb-light{right:calc(212px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
+  #touch #tb-horn{right:calc(128px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));display:none!important}
+  #touch #tb-place{right:calc(28px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:12px;letter-spacing:2px;border-color:#c9b27a;display:none!important}
+  #touch #tb-rot{right:calc(140px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));display:none!important}
+  /* durumlar: arayüz açık / araçta / inşa / sinematik */
+  #touch.ui .tz,#touch.ui .tbtn,#touch.ui .tbar .tb:not(#tb-pause),#touch.ui .stick{display:none!important}
+  #touch.ui .tbar{margin-top:0;left:auto;right:calc(8px + env(safe-area-inset-right));transform:none}
+  #touch.ui #tb-pause{font-size:13px;padding:8px 14px}
+  #touch.cine{display:none!important}
+  #touch.veh #tb-fire,#touch.veh #tb-wpn,#touch.veh #tb-reload,#touch.veh #tb-crouch,#touch.veh #tb-light{display:none!important}
+  #touch.veh #tb-horn{display:flex!important}
+  #touch.veh #tb-run span::before{content:'EL FRENİ';font-size:7px}
+  #touch.veh #tb-run span{font-size:0}
+  #touch.build #tb-fire,#touch.build #tb-wpn,#touch.build #tb-reload,#touch.build #tb-int{display:none!important}
+  #touch.build.placing #tb-place,#touch.build.placing #tb-rot{display:flex!important}
+  #touch:not(.veh) #tb-drive{display:none}
+  #touch.veh #tb-build{display:none}
+  /* mobil HUD yerleşimi */
+  body.mobile #hud-help,body.mobile #hud-tr,body.mobile #wind,body.mobile #mm-lbl,body.mobile #feed,body.mobile #party,body.mobile #hud-right,body.mobile #crosshair{display:none!important}
+  body.mobile #hud-tl{left:calc(10px + env(safe-area-inset-left));top:6px;transform:scale(.74);transform-origin:top left;max-width:58vw}
+  body.mobile #hud-tl .obj{max-width:330px}
+  body.mobile #hud-tc{top:4px;transform:translateX(-50%) scale(.72);transform-origin:top center}
+  body.mobile #minimap{width:108px;height:108px;top:calc(6px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right))}
+  body.mobile #hud-left{bottom:auto;top:96px;left:calc(8px + env(safe-area-inset-left));transform:scale(.6);transform-origin:top left;background:rgba(8,11,15,.35)}
+  body.mobile #veh{bottom:6px;transform:translateX(-50%) scale(.68);transform-origin:bottom center}
+  body.mobile #prompt{bottom:30vh;font-size:11px}
+  body.mobile #toast{top:30%;font-size:12px;letter-spacing:3px}
+  body.mobile #qmark b{font-size:9.5px}
+  body.mobile #dlg{bottom:2vh;max-height:78vh;overflow:auto;padding:12px 14px}
+  body.mobile #dlg-opts button{padding:10px 10px;font-size:12.5px}
+  body.mobile #inv{width:96vw;height:84vh;top:calc(50% + 20px)}
+  body.mobile #menu{top:auto;bottom:4vh}
+  body.mobile #menu button{padding:10px 10px}
+  body.mobile #build{right:auto;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);width:min(440px,60vw);max-height:44vh}
+  body.mobile #mapview{gap:8px}
+  body.mobile #map-side{max-height:90vh;overflow:auto;font-size:10.5px}
+  body.mobile #pause p{font-size:12px}
+  body.mobile #skip-cine{padding:12px 22px}
+  @media (orientation: portrait){
+    body.mobile #rotate-msg{display:flex;position:fixed;inset:0;z-index:90;background:#05070b;color:#dfe5ec;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px;letter-spacing:4px;text-align:center}
+    body.mobile #rotate-msg b{font-size:54px;font-weight:300;animation:rot 2.2s ease-in-out infinite}
+    body.mobile #rotate-msg i{font-style:normal;font-size:11px;letter-spacing:1.5px;color:#6f7f93}
+  }
+  @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 </style>
 <script type="importmap">
 { "imports": {
@@ -435,11 +523,16 @@
 <div id="boot">
   <div class="logo">SON DURAK</div>
   <div class="tag">YARDIM GELMEYECEK · YOLA DEVAM</div>
-  <button class="btn" id="boot-btn"><span class="blink">▮</span> KAPIYI AÇ</button>
+  <div class="plat-q">NEREDE OYNAYACAKSIN?</div>
+  <div class="plat">
+    <button class="btn pbtn" id="boot-pc" data-p="pc"><b>💻</b><span>BİLGİSAYAR</span><i>KLAVYE + FARE</i></button>
+    <button class="btn pbtn" id="boot-mob" data-p="mobile"><b>📱</b><span>TELEFON / TABLET</span><i>DOKUNMATİK · YATAY EKRAN</i></button>
+  </div>
   <div class="hint">🎧 KULAKLIK ÖNERİLİR · TÜM SESLER, MÜZİK VE GÖRÜNTÜLER GERÇEK ZAMANLI ÜRETİLİR<br>HİÇBİR HARİCİ DOSYA KULLANILMAZ</div>
   <div id="load-status">SAHNE HAZIRLANIYOR…</div>
 </div>
 <div id="fade"></div>
+<div id="rotate-msg"><b>↻</b>TELEFONU YAN ÇEVİR<i>SON DURAK yatay ekranda oynanır</i></div>
 <script>
 /* Eski tarayıcı / WebGL yok uyarısı (modül yüklenmeden önce çalışır) */
 (function(){
@@ -474,9 +567,15 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* ============================ 0. KONFİG ============================ */
-const IS_TOUCH = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
-const IS_MOBILE = IS_TOUCH || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const URLP = new URLSearchParams(location.search);
+// Platform: giriş ekranında oyuncu seçer (?platform=mobile|pc), seçim hatırlanır; ilk girişte cihaz algılanır.
+const HW_TOUCH = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
+const AUTO_MOBILE = HW_TOUCH || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const PLATFORM = (() => { const q = URLP.get('platform'); if (q === 'mobile' || q === 'pc') { try { localStorage.setItem('sd_platform', q); } catch (e) { } return q; }
+  let s = null; try { s = localStorage.getItem('sd_platform'); } catch (e) { } return s === 'mobile' || s === 'pc' ? s : (AUTO_MOBILE ? 'mobile' : 'pc'); })();
+const IS_MOBILE = PLATFORM === 'mobile';
+const IS_TOUCH = IS_MOBILE;
+if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('mobile', IS_MOBILE);
 const GFX = {
   high: { antialias: true, moonShadow: 2048, spotShadow: 1024, snowFrac: 1, post: true, pr: Math.min(window.devicePixelRatio || 1, 2) },
   low: { antialias: false, moonShadow: 1024, spotShadow: 512, snowFrac: 0.4, post: false, pr: 1 },
@@ -3242,11 +3341,105 @@ class KeyboardMouseSource {
   }
   collect(set) { for (const a of this.held) set.add(a); }
 }
-// MOBİL İÇİN HAZIR İSKELET: sanal joystick bu sınıfa eklenecek, oyun kodu değişmeyecek.
+// DOKUNMATİK KONTROL: sol yarıda serbest joystick (yürü / kenardan taşınca koş), sağda SALDIR çubuğu (basılı tut = saldır,
+// sürükle = nişan yönü, sürüklemeden = en yakın hedefe otomatik nişan), bağlamsal butonlar ve üst menü şeridi.
+// Oyun kodu yalnız aksiyon adlarını görür; bu sınıf klavye/fare kaynağının eşdeğeridir.
 class TouchSource {
-  constructor(el) { this.el = el; this.axis = { x: 0, y: 0 }; this.held = new Set(); }
-  attach(mgr) { this.mgr = mgr; /* sol joystick → this.axis ; sağ joystick → mgr.aimMode='direction', mgr.aimDir ; butonlar → this.held + mgr.press() */ }
-  collect(set) { for (const a of this.held) set.add(a); }
+  constructor(el) { this.el = el; this.axis = { x: 0, y: 0 }; this.held = new Set(); this.toggled = new Set(); this.onFn = null; this.move = null; this.fire = null; this.cam = new Map(); this.lastMove = { x: 0, y: 1 }; }
+  attach(mgr) {
+    this.mgr = mgr; mgr.aimMode = 'direction'; mgr.autoAim = false;
+    const root = this.root = document.createElement('div'); root.id = 'touch';
+    root.innerHTML = `
+      <div class="tz" id="tz-move"></div><div class="tz" id="tz-cam"></div>
+      <div class="stick" id="st-move"><i></i></div>
+      <div class="tbar">
+        <button class="tb" data-fn="pause" id="tb-pause">❚❚</button>
+        <button class="tb" data-a="inventory">ÇANTA</button>
+        <button class="tb" data-a="map">HARİTA</button>
+        <button class="tb" data-a="build" id="tb-build">İNŞA</button>
+        <button class="tb" data-a="track">GÖREV ›</button>
+        <button class="tb" data-a="drive" id="tb-drive">SÜRÜŞ</button>
+      </div>
+      <div class="tbtn fire" id="tb-fire"><i></i><span>SALDIR</span></div>
+      <div class="tbtn" id="tb-int" data-a="interact"><span>E</span><em></em></div>
+      <div class="tbtn sm" id="tb-run" data-toggle="sprint"><span>KOŞ</span></div>
+      <div class="tbtn sm" id="tb-crouch" data-a="crouch"><span>ÇÖMEL</span></div>
+      <div class="tbtn sm" id="tb-reload" data-a="reload"><span>DOLDUR</span></div>
+      <div class="tbtn sm" id="tb-wpn" data-fn="weapon"><span>SİLAH</span><em></em></div>
+      <div class="tbtn sm" id="tb-light" data-a="flashlight"><span>FENER</span></div>
+      <div class="tbtn sm" id="tb-horn" data-a="horn"><span>KORNA</span></div>
+      <div class="tbtn" id="tb-place" data-fn="place"><span>KOY</span></div>
+      <div class="tbtn sm" id="tb-rot" data-a="rotate"><span>ÇEVİR</span></div>`;
+    document.body.appendChild(root);
+    const $q = id => root.querySelector(id), stick = $q('#st-move'), knob = stick.firstElementChild, R = 58;
+    this.btnInt = $q('#tb-int'); this.btnWpn = $q('#tb-wpn'); this.btnRun = $q('#tb-run'); this.btnPause = $q('#tb-pause'); this.btnBuild = $q('#tb-build');
+    const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
+    // --- yürüme çubuğu (parmağın değdiği yerde belirir)
+    const mz = $q('#tz-move');
+    mz.addEventListener('pointerdown', e => {
+      if (this.move) return; e.preventDefault(); mz.setPointerCapture(e.pointerId);
+      this.move = { id: e.pointerId, ox: e.clientX, oy: e.clientY };
+      stick.style.left = e.clientX + 'px'; stick.style.top = e.clientY + 'px'; stick.classList.add('on'); knob.style.transform = 'translate(-50%,-50%)';
+    });
+    mz.addEventListener('pointermove', e => {
+      const m = this.move; if (!m || m.id !== e.pointerId) return;
+      let dx = e.clientX - m.ox, dy = e.clientY - m.oy; const d = Math.hypot(dx, dy), raw = d / R;
+      if (d > R * 1.6) { m.ox = e.clientX - dx / d * R * 1.6; m.oy = e.clientY - dy / d * R * 1.6; stick.style.left = m.ox + 'px'; stick.style.top = m.oy + 'px'; } // çubuk parmağı izler
+      const k = Math.min(1, raw); const nx = d > 0 ? dx / d : 0, ny = d > 0 ? dy / d : 0;
+      const dead = raw < 0.12 ? 0 : (k - 0.12) / 0.88;
+      this.axis.x = nx * dead; this.axis.y = -ny * dead;
+      if (dead > 0.2) { this.lastMove.x = nx; this.lastMove.y = -ny; }
+      this.autoSprint = raw > 1.3;
+      knob.style.transform = `translate(calc(-50% + ${nx * Math.min(d, R)}px), calc(-50% + ${ny * Math.min(d, R)}px))`;
+    });
+    const endMove = e => { const m = this.move; if (!m || m.id !== e.pointerId) return; this.move = null; this.axis.x = this.axis.y = 0; this.autoSprint = false; stick.classList.remove('on'); };
+    mz.addEventListener('pointerup', endMove); mz.addEventListener('pointercancel', endMove);
+    // --- SALDIR çubuğu
+    const fb = $q('#tb-fire'), fk = fb.firstElementChild;
+    fb.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation(); fb.setPointerCapture(e.pointerId); const r = fb.getBoundingClientRect();
+      this.fire = { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2, aimed: false };
+      if (!this.held.has('fire')) mgr.press('fire'); this.held.add('fire'); mgr.autoAim = true; fb.classList.add('on'); vib(8);
+    });
+    fb.addEventListener('pointermove', e => {
+      const f = this.fire; if (!f || f.id !== e.pointerId) return;
+      const dx = e.clientX - f.ox, dy = e.clientY - f.oy, d = Math.hypot(dx, dy);
+      if (d > 18) { f.aimed = true; mgr.autoAim = false; mgr.aimDir.x = dx / d; mgr.aimDir.y = -dy / d; }
+      else if (!f.aimed) mgr.autoAim = true;
+      const c = Math.min(d, 46); fk.style.transform = d > 0 ? `translate(calc(-50% + ${dx / d * c}px), calc(-50% + ${dy / d * c}px))` : 'translate(-50%,-50%)';
+    });
+    const endFire = e => { const f = this.fire; if (!f || f.id !== e.pointerId) return; this.fire = null; this.held.delete('fire'); mgr.autoAim = false; fb.classList.remove('on'); fk.style.transform = 'translate(-50%,-50%)'; };
+    fb.addEventListener('pointerup', endFire); fb.addEventListener('pointercancel', endFire);
+    // --- kamera alanı: iki parmakla yakınlaş, tek parmakla yatay kaydır = kamerayı döndür
+    const cz = $q('#tz-cam');
+    cz.addEventListener('pointerdown', e => { e.preventDefault(); cz.setPointerCapture(e.pointerId); this.cam.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, done: false }); this.pinch = null; });
+    cz.addEventListener('pointermove', e => {
+      const c = this.cam.get(e.pointerId); if (!c) return; c.x = e.clientX; c.y = e.clientY;
+      if (this.cam.size >= 2) { const [a, b] = [...this.cam.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (this.pinch != null) mgr.zoom += (this.pinch - d) * 4; this.pinch = d; return; }
+      if (!c.done && Math.abs(c.x - c.sx) > 70) { mgr.press(c.x > c.sx ? 'rotR' : 'rotL'); c.done = true; }
+    });
+    const endCam = e => { this.cam.delete(e.pointerId); if (this.cam.size < 2) this.pinch = null; };
+    cz.addEventListener('pointerup', endCam); cz.addEventListener('pointercancel', endCam);
+    // --- butonlar
+    root.querySelectorAll('[data-a],[data-fn],[data-toggle]').forEach(b => {
+      b.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation(); vib(6); b.classList.add('on');
+        if (b.dataset.a) { mgr.press(b.dataset.a); this.held.add(b.dataset.a); b._a = b.dataset.a; }
+        if (b.dataset.fn && this.onFn) this.onFn(b.dataset.fn);
+        if (b.dataset.toggle) { const t = b.dataset.toggle; if (this.toggled.has(t)) this.toggled.delete(t); else this.toggled.add(t); b.classList.toggle('lit', this.toggled.has(t)); }
+      });
+      const up = () => { b.classList.remove('on'); if (b._a) { this.held.delete(b._a); b._a = null; } };
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+      b.addEventListener('contextmenu', e => e.preventDefault());
+    });
+  }
+  collect(set) {
+    for (const a of this.held) set.add(a); for (const a of this.toggled) set.add(a);
+    if (this.autoSprint) set.add('sprint');
+    if (!this.fire && this.mgr) { const l = Math.hypot(this.axis.x, this.axis.y); if (l > 0.2) { this.mgr.aimDir.x = this.axis.x / l; this.mgr.aimDir.y = this.axis.y / l; } }
+  }
+  setState(cls) { if (this.root.className !== cls) this.root.className = cls; }
+  releaseAll() { this.held.clear(); this.axis.x = this.axis.y = 0; this.move = this.fire = null; this.cam.clear(); this.root.querySelectorAll('.on').forEach(e => e.classList.remove('on')); this.root.querySelector('#st-move').classList.remove('on'); }
 }
 
 /* ============================ 9. SES (tamamen sentez) ============================ */
@@ -5847,15 +6040,21 @@ class MapView { // [M] tam harita
   constructor(g) {
     this.g = g; this.root = $('mapview'); this.cv = $('mapcv'); this.x = this.cv.getContext('2d'); this.side = $('map-side'); this.zoom = 1; this.cx = 0; this.cz = 0; this.drag = null;
     this.cv.addEventListener('wheel', e => { e.preventDefault(); this.zoom = clamp(this.zoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2), 1, 5); this.draw(); }, { passive: false });
-    this.cv.addEventListener('mousedown', e => { this.drag = { x: e.clientX, y: e.clientY, cx: this.cx, cz: this.cz }; this.cv.style.cursor = 'grabbing'; });
-    addEventListener('mouseup', () => { this.drag = null; this.cv.style.cursor = 'grab'; });
-    addEventListener('mousemove', e => { if (!this.drag || !this.open) return; const k = this.scale(); this.cx = this.drag.cx - (e.clientX - this.drag.x) / k; this.cz = this.drag.cz - (e.clientY - this.drag.y) / k; this.draw(); });
+    this.cv.style.touchAction = 'none'; this.pts = new Map();
+    this.cv.addEventListener('pointerdown', e => { this.cv.setPointerCapture(e.pointerId); this.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.pd = null; this.drag = { x: e.clientX, y: e.clientY, cx: this.cx, cz: this.cz }; this.cv.style.cursor = 'grabbing'; });
+    const up = e => { this.pts.delete(e.pointerId); this.pd = null; if (!this.pts.size) { this.drag = null; this.cv.style.cursor = 'grab'; } else { const q = [...this.pts.values()][0]; this.drag = { x: q.x, y: q.y, cx: this.cx, cz: this.cz }; } };
+    this.cv.addEventListener('pointerup', up); this.cv.addEventListener('pointercancel', up);
+    this.cv.addEventListener('pointermove', e => {
+      if (!this.open || !this.pts.has(e.pointerId)) return; this.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.pts.size >= 2) { const [a, b] = [...this.pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (this.pd) { this.zoom = clamp(this.zoom * d / this.pd, 1, 5); this.draw(); } this.pd = d; return; } // iki parmakla yakınlaştır
+      if (!this.drag) return; const k = this.scale(); this.cx = this.drag.cx - (e.clientX - this.drag.x) / k; this.cz = this.drag.cz - (e.clientY - this.drag.y) / k; this.draw();
+    });
   }
   get open() { return !this.root.classList.contains('hidden'); }
   toggle() {
     if (this.open) { this.root.classList.add('hidden'); this.g.audio.uiClick(); return; }
     const p = this.g.state.players.get(this.g.localId); this.cx = p.x; this.cz = p.z; this.zoom = 1;
-    const sz = Math.floor(Math.min(innerWidth - 360, innerHeight - 40)); this.cv.width = this.cv.height = Math.max(300, sz) * Math.min(2, devicePixelRatio || 1); this.cv.style.width = this.cv.style.height = Math.max(300, sz) + 'px';
+    const sz = Math.floor(Math.min(innerWidth - (IS_MOBILE ? 250 : 360), innerHeight - (IS_MOBILE ? 16 : 40))); this.cv.width = this.cv.height = Math.max(300, sz) * Math.min(2, devicePixelRatio || 1); this.cv.style.width = this.cv.style.height = Math.max(300, sz) + 'px';
     this.root.classList.remove('hidden'); this.g.audio.pageTurn(); this.draw(); this.renderSide();
   }
   close() { this.root.classList.add('hidden'); }
@@ -6117,7 +6316,8 @@ class Game {
     this.container = $('game');
     this.input = new InputManager();
     this.input.addSource(new KeyboardMouseSource(this.container));
-    if (IS_TOUCH) this.input.addSource(new TouchSource(this.container));
+    if (IS_TOUCH) { this.touch = this.input.addSource(new TouchSource(this.container)); this.touch.onFn = f => this.touchFn(f); this.touchT = 0; }
+    if (IS_MOBILE) { const pp = document.querySelector('#pause p'); if (pp) pp.innerHTML = 'Soba çıtırdıyor. Dışarıda kar.<br>Devam etmek için DEVAM ET’e dokun'; const sk = $('skip-cine'); if (sk) sk.textContent = 'ATLA ›'; }
     this.hud = new HUD(); this.tags = new NameTags(); this.bubbles = new Bubbles(); this.dlgUI = new DialogueUI(this); this.invUI = new InventoryUI(this);
     this.menuUI = new MenuUI(this); this.build = new BuildUI(this); this.stash = new StashUI(this); this.paper = new PaperUI();
     this.mapArt = new MapArt(this.map, this.map.trees); this.minimap = new MiniMap(this); this.mapView = new MapView(this); this.qmark = new QuestMarker(); this.target = null; this.targetT = 0;
@@ -6301,7 +6501,42 @@ class Game {
     this.hud.cache = {}; this.audio.setHeart(54, 0.3); setTimeout(() => this.audio.setHeart(50, 0), 3000);
     this.hud.toast('YENİDEN · GÜL APARTMANI · GÜN 1', 2500);
   }
+  touchFn(f) { // dokunmatik özel butonlar
+    const p = this.state.players.get(this.localId);
+    if (f === 'pause') { this.audio.init(); this.audio.resume(); this.escape(); this.touch.releaseAll(); return; }
+    if (f === 'place') { if (this.build.placing && !this.uiOpen()) { this.build.place(); this.blockFire = true; } return; }
+    if (f === 'weapon') { // sahip olunan silahlar arasında sırayla geç
+      const order = ['axe', 'pistol', 'rifle', 'shotgun'], keys = ['w1', 'w2', 'w3', 'd4'], own = order.filter(w => w === 'axe' || (p.weapons[w] && p.weapons[w].own));
+      const nx = own[(own.indexOf(p.weapon) + 1) % own.length]; this.input.press(keys[order.indexOf(nx)]); return;
+    }
+  }
+  updateTouch(p, rdt) { // dokunmatik arayüzün durumu: hangi butonlar görünür, etkileşim etiketi, silah/mermi
+    if (!this.touch) return;
+    this.touchT -= rdt; if (this.touchT > 0) return; this.touchT = 0.12;
+    const ui = this.uiOpen() || this.paused || this.dying || this.state.ended || this.sleepOpen;
+    let cls = this.cine ? 'cine' : ui ? 'ui' : '';
+    if (!ui && !this.cine) { if (p.vehicle) cls += ' veh'; if (this.build.open) cls += ' build' + (this.build.placing ? ' placing' : ''); }
+    this.touch.setState(cls.trim());
+    this.touch.btnPause.textContent = ui ? '✕ KAPAT' : '❚❚';
+    if (ui) this.touch.releaseAll();
+    const pr = $('prompt'), show = pr && !pr.classList.contains('hidden') && pr.style.display !== 'none' && pr.textContent.trim().length > 0 && getComputedStyle(pr).opacity !== '0';
+    this.touch.btnInt.classList.toggle('ready', !!show);
+    const lab = show ? Array.from(pr.childNodes).filter(n => n.nodeName !== 'KBD').map(n => n.textContent).join(' ').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 22) : '';
+    const em = this.touch.btnInt.querySelector('em'); if (em.textContent !== lab) em.textContent = lab;
+    const W = WEAPONS[p.weapon], ws = p.weapons[p.weapon], wl = W ? (W.melee ? 'BALTA' : W.name.split(' ')[0] + ' ' + (ws ? ws.mag : 0)) : '';
+    const we = this.touch.btnWpn.querySelector('em'); if (we.textContent !== wl) we.textContent = wl;
+  }
   computeAim(p) {
+    if (this.touch && this.input.aimMode === 'direction') { // dokunmatik: yön çubuğu veya en yakın hedefe otomatik nişan
+      const I = this.input, d = this.rig.toWorld(I.aimDir.x, I.aimDir.y), l = Math.hypot(d.x, d.z) || 1;
+      let tx = p.x + d.x / l * 6, tz = p.z + d.z / l * 6;
+      if (I.autoAim) {
+        const W = WEAPONS[p.weapon], rng = W && W.melee ? 3.2 : Math.min(18, (W && W.range) || 18); let best = null, bd = rng * rng;
+        for (const z of this.state.zombies) { if (!z.alive || (z.floor || 0) !== (p.floor || 0)) continue; const dx = z.x - p.x, dz = z.z - p.z, dd = dx * dx + dz * dz; if (dd < bd) { bd = dd; best = z; } }
+        if (best) { tx = best.x; tz = best.z; }
+      }
+      this.aim.set(tx, p.y + 1, tz); return this.aim;
+    }
     const ptr = this.input.pointer;
     this.ndc.set(ptr.x / innerWidth * 2 - 1, -(ptr.y / innerHeight) * 2 + 1);
     this.ray.setFromCamera(this.ndc, this.camera);
@@ -6373,6 +6608,7 @@ class Game {
     const alpha = simulate || this.cine ? this.acc / F : 1, t = st.time;
     for (const e of st.drainEvents()) this.onEvent(e, p);
     this.updateVisuals(simulate || this.cine ? dt : 0, p, alpha, t, rdt);
+    this.updateTouch(p, rdt);
     this.render();
     inp.endFrame();
     this.stats(rdt);
@@ -6778,11 +7014,20 @@ if (URLP.has('skip')) {
   addEventListener('pointerdown', () => { game.audio.init(); game.audio.resume(); game.audio.startWind(); game.audio.setWindLevel(1); game.audio.moans = true; game.audio.startCrackle(); }, { once: true });
   game.startDirect();
 } else {
-  $('boot-btn').onclick = () => {
+  // platform seçimi: mevcut platformla aynıysa hemen başla; farklıysa o platform ayarlarıyla sayfayı yeniden yükle
+  const cur = PLATFORM, rec = AUTO_MOBILE ? 'mobile' : 'pc', chosenBefore = URLP.has('platform');
+  for (const b of document.querySelectorAll('#boot .pbtn')) { const pp = b.dataset.p; b.classList.toggle('sel', chosenBefore ? pp === cur : pp === rec); b.classList.toggle('cur', chosenBefore && pp === cur); }
+  const go = () => {
     game.audio.init(); game.audio.resume(); game.audio.uiClick();
+    if (IS_MOBILE) { try { const de = document.documentElement, rf = de.requestFullscreen || de.webkitRequestFullscreen; if (rf) { const pr = rf.call(de, { navigationUI: 'hide' }); if (pr && pr.then) pr.then(() => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }).catch(() => { }); } } catch (e) { } }
     $('boot').classList.add('hidden');
     game.startCine();
   };
+  document.querySelectorAll('#boot .pbtn').forEach(b => b.onclick = () => {
+    const pp = b.dataset.p; try { localStorage.setItem('sd_platform', pp); } catch (e) { }
+    if (pp === cur) return go();
+    const u = new URL(location.href); u.searchParams.set('platform', pp); location.replace(u.href);
+  });
 }
 </script>
 </body>

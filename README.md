@@ -6,12 +6,21 @@ Karla kaplı, terk edilmiş bir Türk kasabasında sivil hayatta kalma oyunu. Es
 
 **https://alyvcalal.github.io/son-durak/**
 
-Kurulum yok, tarayıcıda çalışır (güncel Chrome / Edge / Firefox / Safari). Kulaklık önerilir. Oyun yavaşsa sağ üstteki **GRAFİK** düğmesiyle (G) düşük kaliteye geç.
+Kurulum yok, tarayıcıda çalışır (güncel Chrome / Edge / Firefox / Safari). Girişte **💻 BİLGİSAYAR** veya **📱 TELEFON / TABLET** seç. Telefonda ekranı yatay çevir. Kulaklık önerilir. Bilgisayarda oyun yavaşsa sağ üstteki **GRAFİK** düğmesiyle (G) düşük kaliteye geç.
 
-## Kontroller (oyunda H)
+## Bilgisayar kontrolleri (oyunda H)
 
 - **WASD** yürü · **Shift** koş · **C** çömel · **Fare** nişan / ateş
 - **E** etkileşim · **Tab** envanter · **B** inşa · **M** harita · **T** görev değiştir · **V** sürüş modu · **ESC** duraklat
+
+## Telefon kontrolleri
+
+- **Sol taraf:** parmağını koyduğun yerde joystick belirir — yürü; kenardan dışarı çekersen koşarsın
+- **SALDIR:** basılı tut = saldır (en yakın hedefe otomatik nişan); sürükle = nişan yönünü kendin seç
+- **E** etkileşim (yapılabilecek şey butonun altında yazar) · **KOŞ** · **ÇÖMEL** · **DOLDUR** · **SİLAH** değiştir · **FENER**
+- Üst şerit: **❚❚** duraklat / **✕** kapat · **ÇANTA** · **HARİTA** · **İNŞA** · **GÖREV**
+- Sağ tarafta iki parmakla yakınlaş, tek parmakla yana kaydır = kamerayı döndür
+- Araçta: sol joystick sür, **EL FRENİ**, **KORNA**, **E** in
 
 Her şey kodla üretilir: harita, karakterler, araçlar, sesler ve müzik. Hiçbir harici görsel ya da ses dosyası yoktur.
 
