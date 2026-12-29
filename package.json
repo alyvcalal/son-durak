@@ -1,0 +1,16 @@
+{
+  "name": "son-durak",
+  "version": "1.0.0",
+  "description": "SON DURAK — tarayıcıda oynanan, tamamen prosedürel Türkçe hayatta kalma oyunu (Three.js)",
+  "license": "MIT",
+  "author": "Əliyev Cəlal (alyvcalal)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "start": "npx --yes serve ."
+  },
+  "repository": { "type": "git", "url": "https://github.com/alyvcalal/son-durak.git" },
+  "homepage": "https://alyvcalal.github.io/son-durak/"
+}

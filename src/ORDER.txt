@@ -1,0 +1,14 @@
+p1_head.html
+p2_core.js
+p3_story.js
+p4_state.js
+p5_input_audio.js
+p6a_tex.js
+p6b_world.js
+p6c_fx.js
+p6e_chars.js
+p6d_actors.js
+p7a_ui.js
+p7d_map.js
+p7b_cine.js
+p7c_game.js
